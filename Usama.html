@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Game 🌙</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Poppins,Arial,sans-serif;
+    background:
+    radial-gradient(circle, white 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,255,255,.8) 1px, transparent 1px),
+    linear-gradient(135deg,#020024,#071a3d,#001f4d);
+    background-size:70px 70px,120px 120px,cover;
+    overflow:hidden;
+}
+
+.card{
+    background:rgba(255,255,255,0.95);
+    padding:35px;
+    border-radius:25px;
+    width:90%;
+    max-width:500px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,50,.5);
+}
+
+h1{
+    color:#0b2d5c;
+}
+
+p{
+    color:#555;
+    line-height:1.5;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+button{
+    border:none;
+    padding:12px 22px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.25s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.pink{
+    background:#0b2d5c;
+    color:white;
+}
+
+.grey{
+    background:#e5e9f2;
+}
+
+.floatingNo{
+    position:fixed;
+}
+
+.kiss-option{
+    display:block;
+    width:85%;
+    margin:10px auto;
+    padding:14px;
+    background:#dbe7ff;
+    color:#071a3d;
+    border-radius:15px;
+}
+
+.kiss-option.selected{
+    background:#0b2d5c;
+    color:white;
+}
+
+input[type="date"]{
+    padding:12px;
+    width:85%;
+    border-radius:15px;
+    border:2px solid #b8cfff;
+    font-size:16px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card" id="app"></div>
+
+
+<script>
+
+const app=document.getElementById("app");
+
+let yesSize=1;
+let count=0;
+
+let selectedDate="";
+let selectedDateType="";
+
+
+const noTexts=[
+"Be honest 😏",
+"Really? 🤨",
+"You sure? 😭",
+"I don't believe you 😤",
+"Stop lying to yourself 😂"
+];
+
+
+renderPage1();
+
+
+
+function renderPage1(){
+
+app.innerHTML=`
+
+<h1>🎂 Birthday Boy ⭐</h1>
+
+<p>
+Are you mad that I'm not there with you today? 🌙
+</p>
+
+
+<div class="buttons">
+
+<button class="pink" id="yes1">
+Yes 😒
+</button>
+
+<button class="grey" id="no1">
+No ✨
+</button>
+
+</div>
+
+`;
+
+
+const yes=document.getElementById("yes1");
+const no=document.getElementById("no1");
+
+
+no.onclick=()=>{
+
+yesSize+=0.25;
+
+yes.style.transform=
+`scale(${yesSize})`;
+
+
+no.textContent=
+noTexts[Math.min(count,noTexts.length-1)];
+
+count++;
+
+
+no.classList.add("floatingNo");
+
+no.style.left=Math.random()*80+"vw";
+no.style.top=Math.random()*80+"vh";
+
+};
+
+
+yes.onclick=()=>{
+
+app.innerHTML=`
+
+<h1>😱 WAIT… YOU ADMITTED IT?! ⭐</h1>
+
+<p>
+That's actually fair.<br>
+I wish I was there too 🌙
+</p>
+
+
+<button class="pink" onclick="renderPage2()">
+Continue →
+</button>
+
+`;
+
+};
+
+}
+
+
+
+function renderPage2(){
+
+app.innerHTML=`
+
+<h1>🥹✨</h1>
+
+<p>
+Since I can't celebrate with you today...<br><br>
+Can I make it up to you with a date? 🌙
+</p>
+
+
+<div class="buttons">
+
+<button class="pink" onclick="renderPage3()">
+Absolutely ⭐
+</button>
+
+<button class="grey" id="think">
+Let me think 🤔
+</button>
+
+</div>
+
+`;
+
+
+const btn=document.getElementById("think");
+
+btn.onclick=()=>{
+
+btn.style.position="fixed";
+btn.style.left=Math.random()*80+"vw";
+btn.style.top=Math.random()*80+"vh";
+
+btn.textContent="You already know the answer 😂";
+
+};
+
+}
+
+
+
+
+function renderPage3(){
+
+app.innerHTML=`
+
+<h1>📅 Pick Our Date ⭐</h1>
+
+<p>
+Choose our day 🌙
+</p>
+
+
+<input type="date" id="datePicker">
+
+
+<br><br>
+
+
+<button class="pink" onclick="saveDate()">
+Next →
+</button>
+
+`;
+
+}
+
+
+function saveDate(){
+
+selectedDate=
+document.getElementById("datePicker").value;
+
+
+if(!selectedDate){
+
+alert("Pick a date first ⭐");
+return;
+
+}
+
+
+renderPage4();
+
+}
+
+
+
+
+function renderPage4(){
+
+app.innerHTML=`
+
+<h1>💫 What kind of date?</h1>
+
+
+<button class="kiss-option">
+🍝 Fancy Dinner
+</button>
+
+<button class="kiss-option">
+☕ Coffee Date
+</button>
+
+<button class="kiss-option">
+🎬 Movie Night
+</button>
+
+<button class="kiss-option">
+🍦 Ice Cream Run
+</button>
+
+<button class="kiss-option">
+🎳 Activity Date
+</button>
+
+<button class="kiss-option">
+🌌 Surprise Me
+</button>
+
+
+<br>
+
+<button class="pink" onclick="saveDateType()">
+Next →
+</button>
+
+`;
+
+
+const options=document.querySelectorAll(".kiss-option");
+
+
+options.forEach(option=>{
+
+option.onclick=()=>{
+
+options.forEach(o=>
+o.classList.remove("selected")
+);
+
+option.classList.add("selected");
+
+selectedDateType=option.textContent;
+
+};
+
+});
+
+
+}
+
+
+
+function saveDateType(){
+
+if(!selectedDateType){
+
+alert("Choose a date type ⭐");
+return;
+
+}
+
+
+renderPage5();
+
+}
+
+
+
+
+
+function renderPage5(){
+
+app.innerHTML=`
+
+<h1>😌 Serious Question</h1>
+
+
+<p>
+How many kisses do you think you're owed for me missing your birthday?
+</p>
+
+
+<div class="buttons">
+
+<button class="grey">
+10
+</button>
+
+<button class="grey">
+50
+</button>
+
+<button class="grey">
+100
+</button>
+
+<button class="pink" onclick="renderPage6()">
+Infinite ♾️²
+</button>
+
+</div>
+
+`;
+
+}
+
+
+
+
+function renderPage6(){
+
+app.innerHTML=`
+
+<h1>👀 Last Thing…</h1>
+
+
+<p>
+Are you the most handsome birthday boy in the world? ⭐
+</p>
+
+
+<div class="buttons">
+
+<button class="pink" onclick="renderFinal()">
+Yes 😌
+</button>
+
+<button class="pink" onclick="renderFinal()">
+Also Yes 😌
+</button>
+
+</div>
+
+`;
+
+}
+
+
+
+
+
+function renderFinal(){
+
+let date=
+new Date(selectedDate)
+.toLocaleDateString("en-GB",
+{
+day:"numeric",
+month:"long",
+year:"numeric"
+});
+
+
+app.innerHTML=`
+
+<h1>🎉 Happy Birthday My Love 🌙</h1>
+
+
+<p>
+Thank you for putting up with me being away.<br><br>
+I can't wait to celebrate properly with you. ⭐
+</p>
+
+
+<hr>
+
+
+<h3>📌 Our Plan</h3>
+
+
+<p>
+
+📅 Date:
+<strong>${date}</strong>
+
+<br><br>
+
+💫 Date Type:
+<strong>${selectedDateType}</strong>
+
+<br><br>
+
+💋 Kisses Owed:
+<strong>♾️²</strong>
+
+<br><br>
+
+🌌 Verdict:
+<strong>Most handsome birthday boy confirmed 😌</strong>
+
+</p>
+
+`;
+
+}
+
+
+</script>
+
+</body>
+</html>
